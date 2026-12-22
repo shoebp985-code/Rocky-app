@@ -1,0 +1,6 @@
+{
+  "name": "Rocky",
+  "description": "Standalone full-screen Rocky Android app with bundled installable PWA manifest, service worker, and HTML export studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

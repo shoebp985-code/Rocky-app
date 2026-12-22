@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Rocky</title>
+  <meta name="description" content="Rocky standalone Progressive Web App">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rocky">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0F172A;
+      color: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #171F32;
+      border: 1px solid rgba(255, 107, 53, 0.28);
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+    p { font-size: 15px; line-height: 1.5; color: #94A3B8; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 107, 53, 0.14);
+      color: #FF8A5C;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    button {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 16px;
+      background: #FF6B35;
+      color: #0F172A;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.65; cursor: default; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="./icons/icon-192.png" alt="Rocky App Icon" class="logo">
+    <div class="badge" id="statusBadge">STANDALONE READY</div>
+    <h1>Rocky</h1>
+    <p>Install Rocky to your home screen for a fast, full-screen app experience with offline support.</p>
+    <button id="installBtn" hidden>Install App</button>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.error('Service worker registration failed:', err);
+        });
+      });
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    const statusBadge = document.getElementById('statusBadge');
+
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      statusBadge.textContent = 'RUNNING STANDALONE';
+    }
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.hidden = false;
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        statusBadge.textContent = 'INSTALLED';
+        installBtn.hidden = true;
+      }
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rocky_navy">#FF0F172A</color>
+    <color name="rocky_slate">#FF171F32</color>
+    <color name="rocky_orange">#FFFF6B35</color>
+    <color name="rocky_amber">#FFFBBF24</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
